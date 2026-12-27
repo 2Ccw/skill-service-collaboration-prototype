@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>协作单｜技能服务交付原型</title>
+  <style>
+    :root{--ink:#172033;--muted:#6b7280;--line:#e7eaf0;--paper:#fff;--bg:#f3f5f8;--brand:#2457e6;--brand2:#183fad;--soft:#edf2ff;--good:#11875d;--warn:#b76a00;--danger:#c0392b;--shadow:0 18px 48px rgba(23,32,51,.12)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(145deg,#eef3ff,#f7f3ed);min-height:100vh}
+    button,input,textarea{font:inherit} button{cursor:pointer}.stage{min-height:100vh;display:grid;grid-template-columns:minmax(300px,430px) minmax(300px,420px);justify-content:center;align-items:center;gap:34px;padding:28px}
+    .brief{max-width:430px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--brand);text-transform:uppercase}.brief h1{font-size:38px;line-height:1.15;margin:12px 0}.brief p{color:var(--muted);line-height:1.75}.proof{display:grid;gap:10px;margin-top:24px}.proof div{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:14px 16px}.proof b{display:block;margin-bottom:4px}.proof span{font-size:13px;color:var(--muted)}
+    .phone{height:844px;max-height:94vh;background:var(--paper);border:8px solid #171b25;border-radius:38px;overflow:hidden;box-shadow:var(--shadow);position:relative}.phone:before{content:"";position:absolute;z-index:20;top:8px;left:50%;transform:translateX(-50%);width:92px;height:22px;background:#171b25;border-radius:0 0 14px 14px}.app{height:100%;display:grid;grid-template-rows:58px 1fr 70px;background:var(--bg)}
+    header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:end;justify-content:space-between;padding:0 18px 12px}.brand{font-weight:900}.role-switch{border:0;background:var(--soft);color:var(--brand);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700}
+    main{min-height:0;overflow:hidden}.screen{height:100%;display:none}.screen.active{display:flex;flex-direction:column}.top-card{margin:14px 14px 10px;background:linear-gradient(135deg,var(--brand2),var(--brand));border-radius:20px;padding:18px;color:#fff}.top-card small{opacity:.78}.top-card h2{font-size:20px;margin:8px 0 14px}.meta{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:11px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.16)}
+    .content{min-height:0;overflow:auto;padding:0 14px 18px}.section-title{font-size:13px;color:var(--muted);font-weight:700;margin:14px 2px 8px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:10px}.order-row{display:flex;justify-content:space-between;align-items:center;gap:10px}.order-row h3{font-size:15px;margin:0 0 5px}.order-row p{font-size:12px;color:var(--muted);margin:0}.status{font-size:11px;font-weight:800;color:var(--warn);background:#fff3df;padding:6px 8px;border-radius:9px}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:13px}.step{text-align:center;font-size:10px;color:#9aa1ad;position:relative}.step:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#d8dce4;margin:0 auto 5px}.step.done{color:var(--good)}.step.done:before{background:var(--good)}.step.now{color:var(--brand);font-weight:800}.step.now:before{background:var(--brand);box-shadow:0 0 0 4px var(--soft)}
+    .wechat{margin:14px;background:#eaf3e7;border-radius:20px;padding:18px}.bubble{background:#fff;border-radius:6px;padding:12px;box-shadow:0 3px 10px rgba(0,0,0,.06)}.mini-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px;background:#fff}.mini-head{background:linear-gradient(135deg,#244a9c,#2e67d9);color:#fff;padding:14px}.mini-body{padding:12px;font-size:12px;color:var(--muted)}.primary{width:100%;border:0;border-radius:12px;padding:12px;background:var(--brand);color:#fff;font-weight:800}.ghost{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;color:var(--ink);font-weight:700}.danger{color:var(--danger)}
+    nav{background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 12px}.nav-btn{border:0;background:transparent;color:#8b93a1;font-size:11px}.nav-btn b{display:block;font-size:20px;line-height:24px}.nav-btn.active{color:var(--brand);font-weight:800}
+    .review-head{background:#fff;padding:13px 14px 10px;border-bottom:1px solid var(--line)}.review-head .row{display:flex;justify-content:space-between;align-items:center}.review-head h2{font-size:16px;margin:0}.progress{font-size:11px;color:var(--muted)}.tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;gap:5px}.tab{border:0;background:#f4f5f7;border-radius:9px;padding:8px 2px;font-size:11px;color:#6c7480}.tab.active{background:var(--ink);color:#fff}.review-body{min-height:0;flex:1;padding:12px 14px 8px}.page{height:100%;display:none;flex-direction:column}.page.active{display:flex}.page-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;min-height:0;flex:1;overflow:auto}.page h3{font-size:17px;margin:0 0 6px}.desc{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 14px}.check-item{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px}.check-line{display:flex;gap:10px;align-items:flex-start}.check-line input{width:18px;height:18px;accent-color:var(--brand)}.check-line b{font-size:13px}.check-item p{font-size:11px;color:var(--muted);margin:7px 0 0 28px}.confirmed{color:var(--good);font-size:10px;font-weight:800}.file{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px}.file-icon{width:42px;height:42px;border-radius:11px;background:var(--soft);display:grid;place-items:center}.file-info{flex:1;min-width:0}.file-info b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-info span{font-size:10px;color:var(--muted)}.note{font-size:11px;background:#fff7e8;color:#8a5200;border-radius:9px;padding:8px;margin-top:7px}.comment{display:flex;gap:10px;margin-bottom:12px}.avatar{width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--brand)}.comment-body{background:#f5f6f8;border-radius:4px 13px 13px 13px;padding:10px;flex:1}.comment-body b{font-size:12px}.comment-body p{font-size:11px;line-height:1.5;margin:5px 0}.comment-body time{font-size:9px;color:#9aa1ad}.review-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;padding:8px 14px 12px;background:var(--bg)}
+    .toast{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);opacity:0;background:#172033;color:white;padding:10px 14px;border-radius:10px;font-size:12px;transition:.25s;z-index:30;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:850px){.stage{display:block;padding:0}.brief{display:none}.phone{height:100vh;max-height:none;width:100%;border:0;border-radius:0}.phone:before{display:none}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <section class="brief">
+      <div class="eyebrow">SkillLink · Product Prototype</div>
+      <h1>把三方协作，锁在一张可追溯的订单里</h1>
+      <p>面向技能服务接发单场景的移动端原型。用逐条确认、分页审阅、版本留痕与平台内沟通，降低绕开中间方和需求扯皮的风险。</p>
+      <div class="proof">
+        <div><b>闭环防绕单</b><span>联系方式遮罩、站内消息、关键动作留痕</span></div>
+        <div><b>零长页审阅</b><span>订单、清单、稿件、批注、记录五页切换</span></div>
+        <div><b>微信卡片回流</b><span>只展示订单摘要，点击回到小程序完成操作</span></div>
+      </div>
+    </section>
+
+    <section class="phone">
+      <div class="app">
+        <header><div class="brand">协作单</div><button class="role-switch" id="roleBtn">接单方 ▾</button></header>
+        <main>
+          <section class="screen active" id="homeScreen">
+            <div class="top-card"><small>当前订单 · #SL20261227</small><h2>品牌宣传短视频剪辑</h2><div class="meta"><span class="tag">¥ 2,800 托管中</span><span class="tag">第 2 轮审阅</span><span class="tag">交付剩 3 天</span></div></div>
+            <div class="content">
+              <div class="section-title">处理进度</div>
+              <div class="card"><div class="order-row"><div><h3>等待发单方确认修改稿</h3><p>所有沟通与文件均在本订单留痕</p></div><span class="status">审阅中</span></div><div class="timeline"><div class="step done">清单确认</div><div class="step done">开始制作</div><div class="step now">审阅修改</div><div class="step">确认收货</div></div></div>
+              <div class="section-title">平台保障</div>
+              <div class="card"><div class="order-row"><div><h3>联系方式已保护</h3><p>手机号、微信号和外链自动遮罩</p></div><span class="status" style="color:var(--good);background:#e9f7f1">保护中</span></div></div>
+              <button class="primary" data-go="reviewScreen">进入审阅工作台</button>
+            </div>
+          </section>
+
+          <section class="screen" id="shareScreen">
+            <div class="wechat"><div style="font-size:12px;color:#62705d;margin-bottom:10px">微信会话预览</div><div class="bubble">请在订单内确认第二轮修改稿<div class="mini-card"><div class="mini-head"><small>协作单 · 技能服务订单</small><h3 style="margin:7px 0 3px">品牌宣传短视频剪辑</h3><div style="font-size:12px;opacity:.8">待审阅 · 交付剩3天</div></div><div class="mini-body">查看任务清单、稿件与批改意见<br><button class="primary" style="margin-top:10px" data-go="reviewScreen">进入小程序处理</button></div></div></div></div>
+          </section>
+
+          <section class="screen" id="reviewScreen">
+            <div class="review-head"><div class="row"><h2>第二轮审阅</h2><span class="progress">3/4 条已确认</span></div><div class="tabs"><button class="tab active" data-page="order">订单</button><button class="tab" data-page="list">清单</button><button class="tab" data-page="files">稿件</button><button class="tab" data-page="notes">批注</button><button class="tab" data-page="history">记录</button></div></div>
+            <div class="review-body">
+              <div class="page active" data-page-panel="order"><div class="page-card"><h3>订单信息</h3><p class="desc">本页只呈现双方完成决策所需的信息，减少来回查找。</p><div class="check-item"><b>服务内容</b><p style="margin-left:0">60秒品牌宣传片剪辑，横版16:9，含字幕与基础调色。</p></div><div class="check-item"><b>交付与费用</b><p style="margin-left:0">12月30日交付 · ¥2,800平台托管 · 2轮修改</p></div><div class="check-item"><b>三方角色</b><p style="margin-left:0">发单方：云帆品牌 · 接单方：林剪辑 · 中间方：归觅服务</p></div></div></div>
+              <div class="page" data-page-panel="list"><div class="page-card"><h3>任务要求清单</h3><p class="desc">每一条要求由双方分别确认，修改后自动撤销旧确认。</p><div class="check-item"><div class="check-line"><input type="checkbox" checked><div><b>片长控制在55—60秒</b><div class="confirmed">双方已确认</div></div></div></div><div class="check-item"><div class="check-line"><input type="checkbox" checked><div><b>前3秒出现品牌与核心卖点</b><div class="confirmed">双方已确认</div></div></div></div><div class="check-item"><div class="check-line"><input type="checkbox" checked><div><b>字幕使用品牌标准字体</b><div class="confirmed">双方已确认</div></div></div></div><div class="check-item"><div class="check-line"><input type="checkbox"><div><b>结尾二维码停留至少3秒</b><p>发单方刚修改，等待接单方确认</p></div></div></div></div></div>
+              <div class="page" data-page-panel="files"><div class="page-card"><h3>稿件与附件</h3><p class="desc">所有版本集中管理，避免微信文件过期和版本混乱。</p><div class="file"><div class="file-icon">▶</div><div class="file-info"><b>品牌宣传片_V2.mp4</b><span>128 MB · 今天 16:42 · 当前版本</span><div class="note">02:13 处字幕颜色需调整</div></div></div><div class="file"><div class="file-icon">▧</div><div class="file-info"><b>品牌视觉规范.pdf</b><span>5.4 MB · 发单方提供</span></div></div><div class="file"><div class="file-icon">♫</div><div class="file-info"><b>背景音乐_授权版.wav</b><span>18 MB · 授权已核验</span></div></div></div></div>
+              <div class="page" data-page-panel="notes"><div class="page-card"><h3>批改意见</h3><p class="desc">按文件、时间点和处理状态收纳，避免意见散落。</p><div class="comment"><div class="avatar">发</div><div class="comment-body"><b>发单方 · 云帆品牌</b><p>00:08 产品特写可再放大一点，字幕换成品牌蓝。</p><time>今天 17:06 · 待处理</time></div></div><div class="comment"><div class="avatar">接</div><div class="comment-body"><b>接单方 · 林剪辑</b><p>收到，特写会放大12%，字幕将按视觉规范调整。</p><time>今天 17:18 · 已回复</time></div></div><div class="comment"><div class="avatar">中</div><div class="comment-body"><b>中间方 · 归觅服务</b><p>本轮修改范围符合任务清单，不增加额外费用。</p><time>今天 17:20 · 已确认</time></div></div></div></div>
+              <div class="page" data-page-panel="history"><div class="page-card"><h3>操作记录</h3><p class="desc">关键动作不可删除，争议发生时可以追溯。</p><div class="check-item"><b>发单方提交2条批改意见</b><p style="margin-left:0">今天 17:06</p></div><div class="check-item"><b>接单方上传 V2 稿件</b><p style="margin-left:0">今天 16:42</p></div><div class="check-item"><b>双方确认任务清单 V3</b><p style="margin-left:0">12月26日 11:20</p></div><div class="check-item"><b>平台托管款项成功</b><p style="margin-left:0">12月25日 09:31</p></div></div></div>
+            </div>
+            <div class="review-actions"><button class="ghost" id="commentBtn">提出修改</button><button class="primary" id="confirmBtn">确认本轮稿件</button></div>
+          </section>
+
+          <section class="screen" id="messageScreen"><div class="content" style="padding-top:14px"><div class="section-title">订单沟通</div><div class="card"><div class="comment"><div class="avatar">中</div><div class="comment-body"><b>平台提醒</b><p>为保障交易，请勿交换微信、手机号或外部付款链接。</p><time>系统消息</time></div></div><div class="comment"><div class="avatar">发</div><div class="comment-body"><b>发单方</b><p>第二轮意见已按时间点标注，请在批注页查看。</p><time>17:06</time></div></div><div class="comment"><div class="avatar">接</div><div class="comment-body"><b>接单方</b><p>已收到，预计今晚完成修改并上传新版本。</p><time>17:18</time></div></div></div><button class="primary" id="sendBtn">发送站内消息</button></div></section>
+        </main>
+        <nav><button class="nav-btn active" data-go="homeScreen"><b>⌂</b>订单</button><button class="nav-btn" data-go="messageScreen"><b>◌</b>沟通</button><button class="nav-btn" data-go="reviewScreen"><b>▤</b>审阅</button><button class="nav-btn" data-go="shareScreen"><b>↗</b>转发</button></nav>
+      </div>
+      <div class="toast" id="toast">操作已记录</div>
+    </section>
+  </div>
+  <script>
+    const screens=[...document.querySelectorAll('.screen')];
+    const navBtns=[...document.querySelectorAll('.nav-btn')];
+    function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));navBtns.forEach(b=>b.classList.toggle('active',b.dataset.go===id));}
+    document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+    const tabs=[...document.querySelectorAll('.tab')],pages=[...document.querySelectorAll('.page')];
+    tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));pages.forEach(p=>p.classList.toggle('active',p.dataset.pagePanel===t.dataset.page));}));
+    const roles=['接单方','发单方','中间方'];let role=0;
+    document.getElementById('roleBtn').onclick=()=>{role=(role+1)%roles.length;document.getElementById('roleBtn').textContent=roles[role]+' ▾';toast('已切换为'+roles[role]+'视角');};
+    function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1500)}
+    document.getElementById('confirmBtn').onclick=()=>toast('本轮确认已留痕，等待对方确认');
+    document.getElementById('commentBtn').onclick=()=>{document.querySelector('[data-page="notes"]').click();toast('已进入批注页');};
+    document.getElementById('sendBtn').onclick=()=>toast('消息已发送并关联当前订单');
+  </script>
+</body>
+</html>
